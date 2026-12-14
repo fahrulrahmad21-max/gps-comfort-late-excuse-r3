@@ -9,6 +9,7 @@ assembled from those named parts and written to
 
 import os
 
+CHAR_LIMIT = 160
 APOLOGY = "Sorry I'm late"
 CULPRIT = "my GPS"
 REFRAIN = "recalculating"
@@ -22,7 +23,7 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, f"entry must be 1-160 chars, got {len(LINE)}"
+    assert 1 <= len(LINE) <= CHAR_LIMIT, f"entry must be 1-{CHAR_LIMIT} chars, got {len(LINE)}"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
